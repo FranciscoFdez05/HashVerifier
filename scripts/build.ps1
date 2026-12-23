@@ -6,9 +6,8 @@
     Without -Publish, restores, builds and runs the unit tests.
     With -Publish, also produces self-contained single-file executables for the
     GUI and the CLI, and creates in ./artifacts, ready to attach to a GitHub release:
-      HashVerifier-<version>-<runtime>.exe           GUI
       hashverifier-cli-<version>-<runtime>.exe       CLI
-      HashVerifier-<version>-<runtime>-portable.zip  GUI and CLI, no installation
+      HashVerifier-<version>-<runtime>-portable.exe  GUI, runs without installation
       HashVerifier-<version>-<runtime>-setup.exe     Installer (Inno Setup)
       SHA256SUMS                                     Checksums of all of the above
 
@@ -85,26 +84,16 @@ if ($Publish) {
     Invoke-Step 'Publish GUI' { dotnet publish (Join-Path $root 'src/HashVerifier.App/HashVerifier.App.csproj') @publishArgs }
     Invoke-Step 'Publish CLI' { dotnet publish (Join-Path $root 'src/HashVerifier.Cli/HashVerifier.Cli.csproj') @publishArgs }
 
-    # Release assets carry the version and runtime in their name, e.g. HashVerifier-2.0.0-win-x64.exe.
+    # Release assets carry the version and runtime in their name, e.g. HashVerifier-2.1.0-win-x64-portable.exe.
     $version = (Select-Xml -Path (Join-Path $root 'Directory.Build.props') -XPath '//Version').Node.InnerText
     $artifacts = Join-Path $root 'artifacts'
     $assets = @(
-        @{ Source = 'HashVerifier.exe'; Name = "HashVerifier-$version-$Runtime.exe" },
+        @{ Source = 'HashVerifier.exe'; Name = "HashVerifier-$version-$Runtime-portable.exe" },
         @{ Source = 'hashverifier-cli.exe'; Name = "hashverifier-cli-$version-$Runtime.exe" }
     )
     foreach ($asset in $assets) {
         Copy-Item (Join-Path $output $asset.Source) (Join-Path $artifacts $asset.Name) -Force
     }
-
-    # Portable package: unzip and run.
-    $portableName = "HashVerifier-$version-$Runtime-portable.zip"
-    $portableFiles = @(
-        (Join-Path $output 'HashVerifier.exe'),
-        (Join-Path $output 'hashverifier-cli.exe'),
-        (Join-Path $root 'LICENSE'),
-        (Join-Path $root 'THIRD-PARTY-NOTICES.txt')
-    )
-    Compress-Archive -Path $portableFiles -DestinationPath (Join-Path $artifacts $portableName) -Force
 
     $iscc = Get-InnoSetupCompiler
     Invoke-Step 'Installer' {

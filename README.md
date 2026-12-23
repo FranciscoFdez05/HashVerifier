@@ -35,8 +35,7 @@ Get the latest build from [Releases](https://github.com/FranciscoFdez05/HashVeri
 | File | What it is |
 | --- | --- |
 | `HashVerifier-<version>-win-x64-setup.exe` | Installer: Start menu shortcut, optional desktop icon, and uninstaller. Does not need administrator rights. |
-| `HashVerifier-<version>-win-x64-portable.zip` | Portable: unzip anywhere (a USB drive, for example) and run. Includes the app and the command-line tool. |
-| `HashVerifier-<version>-win-x64.exe` | The app on its own, as a single file. |
+| `HashVerifier-<version>-win-x64-portable.exe` | Portable: a single file that runs from anywhere (a USB drive, for example) without installing. |
 | `hashverifier-cli-<version>-win-x64.exe` | The command-line tool on its own. |
 
 On ARM devices, choose the `win-arm64` files.
@@ -81,7 +80,7 @@ git clone https://github.com/FranciscoFdez05/HashVerifier.git
 cd HashVerifier
 
 ./scripts/build.ps1                    # restore, build and run tests
-./scripts/build.ps1 -Publish           # also create the executables, portable zip and installer in ./artifacts
+./scripts/build.ps1 -Publish           # also create the executables, portable version and installer in ./artifacts
 dotnet run --project src/HashVerifier.App
 ```
 
