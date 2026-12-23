@@ -32,13 +32,13 @@ HashVerifier calculates and verifies file checksums so you can confirm that a do
 
 Get the latest build from [Releases](https://github.com/FranciscoFdez05/HashVerifier/releases). Everything is self-contained, so you do not need to install .NET.
 
-| File | What it is |
-| --- | --- |
-| `HashVerifier-<version>-win-x64-setup.exe` | Installer: Start menu shortcut, optional desktop icon, and uninstaller. Does not need administrator rights. |
-| `HashVerifier-<version>-win-x64-portable.exe` | Portable: a single file that runs from anywhere (a USB drive, for example) without installing. |
-| `hashverifier-cli-<version>-win-x64.exe` | The command-line tool on its own. |
+| Download | File | Description |
+| :--- | :--- | :--- |
+| **Installer** | `setup.exe` | Start menu shortcut, optional desktop icon, and uninstaller. No administrator rights needed. |
+| **Portable** | `portable.exe` | A single file that runs from anywhere, such as a USB drive, without installing. |
+| **Command line** | `hashverifier-cli` | The command-line tool on its own. |
 
-On ARM devices, choose the `win-arm64` files.
+Choose `win-x64` for most PCs, or `win-arm64` for ARM devices.
 
 ## 🖥️ Using the app
 
