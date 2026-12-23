@@ -10,6 +10,10 @@ public sealed class HashAlgorithmsTests
     [InlineData("Sha_512", HashAlgorithmKind.Sha512)]
     [InlineData("md5", HashAlgorithmKind.Md5)]
     [InlineData("sha3-256", HashAlgorithmKind.Sha3_256)]
+    [InlineData("SHA512/256", HashAlgorithmKind.Sha512_256)]
+    [InlineData("BLAKE2b", HashAlgorithmKind.Blake2b_512)]
+    [InlineData("BLAKE2b-256", HashAlgorithmKind.Blake2b_256)]
+    [InlineData("RMD160", HashAlgorithmKind.Ripemd160)]
     public void TryParse_AcceptsCommonSpellings(string name, HashAlgorithmKind expected)
     {
         Assert.True(HashAlgorithms.TryParse(name, out var algorithm));
@@ -19,16 +23,18 @@ public sealed class HashAlgorithmsTests
     [Theory]
     [InlineData(null)]
     [InlineData("")]
-    [InlineData("sha224")]
-    [InlineData("crc32")]
+    [InlineData("sha999")]
+    [InlineData("tiger")]
     public void TryParse_RejectsUnknown(string? name)
     {
         Assert.False(HashAlgorithms.TryParse(name, out _));
     }
 
     [Theory]
+    [InlineData(8, HashAlgorithmKind.Crc32)]
     [InlineData(32, HashAlgorithmKind.Md5)]
     [InlineData(40, HashAlgorithmKind.Sha1)]
+    [InlineData(56, HashAlgorithmKind.Sha224)]
     [InlineData(64, HashAlgorithmKind.Sha256)]
     [InlineData(96, HashAlgorithmKind.Sha384)]
     [InlineData(128, HashAlgorithmKind.Sha512)]

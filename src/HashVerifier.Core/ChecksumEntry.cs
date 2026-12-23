@@ -75,10 +75,10 @@ public sealed partial record ChecksumEntry(byte[] Hash, string? FileName, HashAl
 
     private static string RemoveWhitespace(string value) => string.Concat(value.Where(c => !char.IsWhiteSpace(c)));
 
-    [GeneratedRegex(@"^(?<algo>[A-Za-z0-9_-]+)\s*\((?<file>.*)\)\s*=\s*(?<hash>[0-9A-Fa-f]+)$")]
+    [GeneratedRegex(@"^(?<algo>[A-Za-z0-9_/-]+)\s*\((?<file>.*)\)\s*=\s*(?<hash>[0-9A-Fa-f]+)$")]
     private static partial Regex BsdFormat();
 
-    [GeneratedRegex(@"^(?<algo>[A-Za-z0-9_-]+):\s*(?<hash>[0-9A-Fa-f\s]+)$")]
+    [GeneratedRegex(@"^(?<algo>[A-Za-z0-9_/-]+):\s*(?<hash>[0-9A-Fa-f\s]+)$")]
     private static partial Regex PrefixedFormat();
 
     [GeneratedRegex(@"^(?<hash>[0-9A-Fa-f]+)\s+\*?(?<file>.+)$")]

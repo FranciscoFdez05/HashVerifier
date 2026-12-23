@@ -6,14 +6,14 @@ namespace HashVerifier.Core;
 /// <param name="Kind">The algorithm identifier.</param>
 /// <param name="Id">Short, lowercase identifier used on the command line (for example <c>sha256</c>).</param>
 /// <param name="DisplayName">Human-readable name (for example <c>SHA-256</c>).</param>
-/// <param name="Name">The .NET algorithm name used to create the hash.</param>
+/// <param name="Name">The .NET algorithm name, or <see langword="null"/> when .NET does not provide the algorithm.</param>
 /// <param name="HashSizeBytes">Size of the digest in bytes.</param>
-/// <param name="IsCryptographicallyBroken">True for algorithms that must not be relied on against tampering (MD5, SHA-1).</param>
+/// <param name="IsCryptographicallyBroken">True for algorithms that must not be relied on against tampering (CRC32, MD5, SHA-1).</param>
 public sealed record HashAlgorithmInfo(
     HashAlgorithmKind Kind,
     string Id,
     string DisplayName,
-    HashAlgorithmName Name,
+    HashAlgorithmName? Name,
     int HashSizeBytes,
     bool IsCryptographicallyBroken)
 {

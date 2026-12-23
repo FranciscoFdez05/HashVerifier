@@ -1,5 +1,4 @@
 using System.Buffers;
-using System.Security.Cryptography;
 
 namespace HashVerifier.Core;
 
@@ -49,7 +48,7 @@ public static class FileHasher
             throw new PlatformNotSupportedException($"{info.DisplayName} is not supported on this platform.");
         }
 
-        using var hash = IncrementalHash.CreateHash(info.Name);
+        using var hash = StreamingHash.Create(info);
         var buffer = ArrayPool<byte>.Shared.Rent(BufferSize);
         try
         {
@@ -61,7 +60,7 @@ public static class FileHasher
             int read;
             while ((read = await stream.ReadAsync(buffer.AsMemory(0, BufferSize), cancellationToken).ConfigureAwait(false)) > 0)
             {
-                hash.AppendData(buffer, 0, read);
+                hash.Append(buffer, read);
                 processed += read;
 
                 // Only report whole-percent changes so the UI is not flooded with updates.
@@ -77,7 +76,7 @@ public static class FileHasher
             }
 
             progress?.Report(1);
-            return hash.GetHashAndReset();
+            return hash.Finish();
         }
         finally
         {

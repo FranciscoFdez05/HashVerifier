@@ -5,9 +5,12 @@
 .DESCRIPTION
     Without -Publish, restores, builds and runs the unit tests.
     With -Publish, also produces self-contained single-file executables for the
-    GUI and the CLI, and copies them to ./artifacts with the version in the name
-    (HashVerifier-<version>-<runtime>.exe), plus a SHA256SUMS file, ready to attach
-    to a GitHub release.
+    GUI and the CLI, and creates in ./artifacts, ready to attach to a GitHub release:
+      HashVerifier-<version>-<runtime>.exe           GUI
+      hashverifier-cli-<version>-<runtime>.exe       CLI
+      HashVerifier-<version>-<runtime>-portable.zip  GUI and CLI, no installation
+      HashVerifier-<version>-<runtime>-setup.exe     Installer (Inno Setup)
+      SHA256SUMS                                     Checksums of all of the above
 
 .EXAMPLE
     ./scripts/build.ps1
@@ -37,6 +40,23 @@ function Invoke-Step([string] $Name, [scriptblock] $Action) {
     Write-Host "==> $Name" -ForegroundColor Cyan
     & $Action
     if ($LASTEXITCODE -ne 0) { throw "$Name failed with exit code $LASTEXITCODE." }
+}
+
+# Inno Setup compiler, from a pinned and verified NuGet package so that nothing has to be installed.
+function Get-InnoSetupCompiler {
+    $version = '6.7.3'
+    $sha256 = 'F780898E402FF80612CC8D9FCB8C6E02932BD1CB4C900FFDAA31F9341CFB49F4'
+    $folder = Join-Path $root "artifacts/.tools/innosetup-$version"
+    $compiler = Join-Path $folder 'tools/ISCC.exe'
+    if (-not (Test-Path $compiler)) {
+        New-Item -ItemType Directory -Force $folder | Out-Null
+        $package = "$folder.zip"
+        $ProgressPreference = 'SilentlyContinue' # the progress bar makes the download very slow in Windows PowerShell
+        Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/tools.innosetup/$version/tools.innosetup.$version.nupkg" -OutFile $package -UseBasicParsing
+        if ((Get-FileHash $package -Algorithm SHA256).Hash -ne $sha256) { throw 'The Inno Setup package does not match its expected SHA-256.' }
+        Expand-Archive $package $folder -Force
+    }
+    return $compiler
 }
 
 Invoke-Step 'Restore' { dotnet restore $solution }
@@ -76,12 +96,27 @@ if ($Publish) {
         Copy-Item (Join-Path $output $asset.Source) (Join-Path $artifacts $asset.Name) -Force
     }
 
+    # Portable package: unzip and run.
+    $portableName = "HashVerifier-$version-$Runtime-portable.zip"
+    $portableFiles = @(
+        (Join-Path $output 'HashVerifier.exe'),
+        (Join-Path $output 'hashverifier-cli.exe'),
+        (Join-Path $root 'LICENSE'),
+        (Join-Path $root 'THIRD-PARTY-NOTICES.txt')
+    )
+    Compress-Archive -Path $portableFiles -DestinationPath (Join-Path $artifacts $portableName) -Force
+
+    $iscc = Get-InnoSetupCompiler
+    Invoke-Step 'Installer' {
+        & $iscc /Qp "/DAppVersion=$version" "/DRuntime=$Runtime" "/DSourceDir=$output" "/O$artifacts" (Join-Path $root 'installer/HashVerifier.iss')
+    }
+
     # Publish checksums next to the release, in the same format HashVerifier understands.
     $sums = Join-Path $artifacts 'SHA256SUMS'
-    Get-ChildItem $artifacts -Filter '*.exe' |
-        ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name } |
-        Set-Content $sums -Encoding utf8NoBOM
+    $files = @(Get-ChildItem $artifacts -File | Where-Object { $_.Name -like "*-$version-*" })
+    $lines = $files | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name }
+    [IO.File]::WriteAllText($sums, ($lines -join "`n") + "`n") # UTF-8 without BOM, also in Windows PowerShell 5.1
 
     Write-Host "Release assets in ${artifacts}:" -ForegroundColor Green
-    $assets | ForEach-Object { Write-Host "  $($_.Name)" -ForegroundColor Green }
+    $files | ForEach-Object { Write-Host "  $($_.Name)" -ForegroundColor Green }
 }

@@ -20,17 +20,26 @@ HashVerifier calculates and verifies file checksums so you can confirm that a do
 
 ## ✨ Features
 
-- **Algorithms:** MD5, SHA-1, SHA-256, SHA-384, SHA-512, and SHA3-256/384/512 (when the OS supports them).
+- **Algorithms:** SHA-224/256/384/512, SHA-512/224, SHA-512/256, SHA3-224, SHA3-256/384/512 (when the OS supports them), BLAKE2s-256, BLAKE2b-256/512, BLAKE3, SM3, and Whirlpool, plus the legacy SHA-1, RIPEMD-160, MD5, and CRC32.
 - **Responsive with large files:** hashing runs in the background with a progress bar and a **Cancel** button.
 - **Accepts whatever the publisher gives you:** a bare hash, `sha256:…`, or a line copied from a `SHA256SUMS` file (GNU `hash  file` or BSD `SHA256 (file) = hash`).
-- **Detects the algorithm** from the length or prefix of the expected hash.
+- **Detects the algorithm** from the length or prefix of the expected hash. Several algorithms share a length: a bare 64-character hash is taken as SHA-256 unless you select another one (for example BLAKE3) first.
 - **Drag and drop** files onto the window, or open a file with `HashVerifier.exe <file>`.
 - **English and Spanish** interface (follows the system language; can be changed from the window).
 - **Command-line tool** for scripts and CI, compatible with `sha256sum -c`.
 
 ## 📥 Download
 
-Get the latest build from [Releases](https://github.com/FranciscoFdez05/HashVerifier/releases). The executables are self-contained, so you do not need to install .NET.
+Get the latest build from [Releases](https://github.com/FranciscoFdez05/HashVerifier/releases). Everything is self-contained, so you do not need to install .NET.
+
+| File | What it is |
+| --- | --- |
+| `HashVerifier-<version>-win-x64-setup.exe` | Installer: Start menu shortcut, optional desktop icon, and uninstaller. Does not need administrator rights. |
+| `HashVerifier-<version>-win-x64-portable.zip` | Portable: unzip anywhere (a USB drive, for example) and run. Includes the app and the command-line tool. |
+| `HashVerifier-<version>-win-x64.exe` | The app on its own, as a single file. |
+| `hashverifier-cli-<version>-win-x64.exe` | The command-line tool on its own. |
+
+On ARM devices, choose the `win-arm64` files.
 
 ## 🖥️ Using the app
 
@@ -44,7 +53,7 @@ Get the latest build from [Releases](https://github.com/FranciscoFdez05/HashVeri
 2. Paste the expected hash (**Paste** button). If it belongs to a different algorithm, HashVerifier switches to it automatically.
 3. Click **Verify**. The result appears in green (match) or red (mismatch).
 
-> MD5 and SHA-1 are kept for compatibility with older published checksums, but they are not collision-resistant. Prefer SHA-256 or stronger.
+> CRC32, MD5 and SHA-1 are kept for compatibility with older published checksums, but they are not collision-resistant. Prefer SHA-256 or stronger.
 
 ## ⌨️ Command line
 
@@ -72,7 +81,7 @@ git clone https://github.com/FranciscoFdez05/HashVerifier.git
 cd HashVerifier
 
 ./scripts/build.ps1                    # restore, build and run tests
-./scripts/build.ps1 -Publish           # also create single-file executables in ./artifacts
+./scripts/build.ps1 -Publish           # also create the executables, portable zip and installer in ./artifacts
 dotnet run --project src/HashVerifier.App
 ```
 
@@ -88,6 +97,7 @@ HashVerifier/
 │   └── HashVerifier.Cli/     # Command-line tool
 ├── tests/
 │   └── HashVerifier.Core.Tests/  # xUnit tests
+├── installer/               # Inno Setup script for the Windows installer
 ├── scripts/build.ps1         # Build, test and publish
 ├── .github/workflows/ci.yml  # CI and automatic releases on v* tags
 └── docs/                     # Spanish README and screenshots

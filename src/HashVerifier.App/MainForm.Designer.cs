@@ -72,6 +72,7 @@
             //
             comboBox_algorithm.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox_algorithm.Location = new Point(130, 12);
+            comboBox_algorithm.MaxDropDownItems = 20;
             comboBox_algorithm.Name = "comboBox_algorithm";
             comboBox_algorithm.Size = new Size(130, 23);
             comboBox_algorithm.TabIndex = 1;
@@ -152,7 +153,6 @@
             // textBox_generatedHash
             //
             textBox_generatedHash.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            textBox_generatedHash.Font = new Font("Consolas", 9.75F);
             textBox_generatedHash.Location = new Point(12, 94);
             textBox_generatedHash.Multiline = true;
             textBox_generatedHash.Name = "textBox_generatedHash";
@@ -240,7 +240,6 @@
             // textBox_expectedHash
             //
             textBox_expectedHash.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            textBox_expectedHash.Font = new Font("Consolas", 9.75F);
             textBox_expectedHash.Location = new Point(12, 94);
             textBox_expectedHash.Name = "textBox_expectedHash";
             textBox_expectedHash.Size = new Size(600, 23);

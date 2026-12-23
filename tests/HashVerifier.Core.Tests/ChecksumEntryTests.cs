@@ -39,6 +39,13 @@ public sealed class ChecksumEntryTests
         Assert.Equal(HashAlgorithmKind.Sha256, entry.Algorithm?.Kind);
     }
 
+    [Fact]
+    public void TryParse_BsdFormat_AcceptsSlashInAlgorithmName()
+    {
+        Assert.True(ChecksumEntry.TryParse($"SHA512/256 (ubuntu.iso) = {Sha256}", out var entry));
+        Assert.Equal(HashAlgorithmKind.Sha512_256, entry.Algorithm?.Kind);
+    }
+
     [Theory]
     [InlineData("sha256:" + Sha256)]
     [InlineData("SHA-256: " + Sha256)]
