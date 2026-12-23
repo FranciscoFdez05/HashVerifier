@@ -55,6 +55,7 @@
             button_clear = new Button();
             statusStrip = new StatusStrip();
             statusLabel = new ToolStripStatusLabel();
+            licensesLabel = new ToolStripStatusLabel();
             groupBox_generate.SuspendLayout();
             groupBox_verify.SuspendLayout();
             statusStrip.SuspendLayout();
@@ -311,7 +312,7 @@
             //
             // statusStrip
             //
-            statusStrip.Items.AddRange(new ToolStripItem[] { statusLabel });
+            statusStrip.Items.AddRange(new ToolStripItem[] { statusLabel, licensesLabel });
             statusStrip.Location = new Point(0, 468);
             statusStrip.Name = "statusStrip";
             statusStrip.Size = new Size(760, 22);
@@ -322,6 +323,13 @@
             statusLabel.Name = "statusLabel";
             statusLabel.Spring = true;
             statusLabel.TextAlign = ContentAlignment.MiddleLeft;
+            //
+            // licensesLabel
+            //
+            licensesLabel.IsLink = true;
+            licensesLabel.Name = "licensesLabel";
+            licensesLabel.Text = "Licenses";
+            licensesLabel.Click += LicensesLabel_Click;
             //
             // MainForm
             //
@@ -381,5 +389,6 @@
         private Button button_clear;
         private StatusStrip statusStrip;
         private ToolStripStatusLabel statusLabel;
+        private ToolStripStatusLabel licensesLabel;
     }
 }

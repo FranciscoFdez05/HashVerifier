@@ -5,6 +5,8 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>HashVerifier</AssemblyName>
+    <!-- Shown by Windows as the file description -->
+    <AssemblyTitle>HashVerifier - File checksum calculator and verifier</AssemblyTitle>
     <RootNamespace>HashVerifier.App</RootNamespace>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationVisualStyles>true</ApplicationVisualStyles>

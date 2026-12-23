@@ -4,6 +4,9 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>hashverifier-cli</AssemblyName>
+    <!-- Shown by Windows as the file description -->
+    <AssemblyTitle>HashVerifier command-line tool</AssemblyTitle>
+    <ApplicationIcon>..\HashVerifier.App\Resources\app.ico</ApplicationIcon>
     <RootNamespace>HashVerifier.Cli</RootNamespace>
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>

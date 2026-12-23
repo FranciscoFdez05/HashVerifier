@@ -16,18 +16,15 @@
   <PropertyGroup>
     <Version>2.1.0</Version>
     <Product>HashVerifier</Product>
-    <Authors>Francisco</Authors>
-    <Copyright>Copyright © Francisco</Copyright>
+    <Authors>FranciscoFdez05</Authors>
+    <Company>FranciscoFdez05</Company>
+    <Copyright>© 2026 FranciscoFdez05</Copyright>
     <Description>Calculate and verify file checksums (MD5, SHA-1, SHA-2, SHA-3, BLAKE2, BLAKE3 and more).</Description>
-    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/FranciscoFdez05/HashVerifier</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-  </PropertyGroup>
-
-  <!-- Strong-name signing -->
-  <PropertyGroup>
-    <SignAssembly>true</SignAssembly>
-    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)MyKey.snk</AssemblyOriginatorKeyFile>
+    <!-- Keep the product version of the executables as X.Y.Z, without the commit hash. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
 </Project>

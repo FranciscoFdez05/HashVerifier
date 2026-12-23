@@ -38,7 +38,7 @@ Get the latest build from [Releases](https://github.com/FranciscoFdez05/HashVeri
 | **Portable** | `portable.exe` | A single file that runs from anywhere, such as a USB drive, without installing. |
 | **Command line** | `hashverifier-cli` | The command-line tool on its own. |
 
-Choose `win-x64` for most PCs, or `win-arm64` for ARM devices.
+Choose `win-x64` for most PCs (64-bit AMD or Intel), `win-x86` for 32-bit Windows, or `win-arm64` for ARM devices.
 
 ## 🖥️ Using the app
 
@@ -61,6 +61,7 @@ hashverifier-cli hash <file>... [-a <algorithm>]        Print the hash of each f
 hashverifier-cli verify <file> <hash> [-a <algorithm>]  Compare a file with an expected hash
 hashverifier-cli check <checksum-file> [-a <algorithm>] Verify every entry of a *SUMS file
 hashverifier-cli algorithms                             List supported algorithms
+hashverifier-cli licenses                               Show the license and third-party notices
 ```
 
 ```powershell
@@ -111,7 +112,7 @@ HashVerifier/
 
 ## 📄 License
 
-[GNU GPL v3](LICENSE)
+[MIT](LICENSE)
 
 ---
 

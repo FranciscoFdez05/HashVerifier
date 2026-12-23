@@ -38,7 +38,7 @@ Descarga la última versión desde [Releases](https://github.com/FranciscoFdez05
 | **Portable** | `portable.exe` | Un único archivo que se ejecuta desde cualquier sitio, como un USB, sin instalar nada. |
 | **Línea de comandos** | `hashverifier-cli` | Solo la herramienta de línea de comandos. |
 
-Elige `win-x64` para la mayoría de los PC o `win-arm64` para equipos ARM.
+Elige `win-x64` para la mayoría de los PC (AMD o Intel de 64 bits), `win-x86` para Windows de 32 bits o `win-arm64` para equipos ARM.
 
 ## 🖥️ Uso de la aplicación
 
@@ -61,6 +61,7 @@ hashverifier-cli hash <archivo>... [-a <algoritmo>]          Muestra el hash de 
 hashverifier-cli verify <archivo> <hash> [-a <algoritmo>]    Compara un archivo con un hash esperado
 hashverifier-cli check <archivo-checksums> [-a <algoritmo>]  Verifica cada entrada de un archivo *SUMS
 hashverifier-cli algorithms                                  Lista los algoritmos disponibles
+hashverifier-cli licenses                                    Muestra la licencia y los avisos de terceros
 ```
 
 ```powershell
@@ -111,7 +112,7 @@ HashVerifier/
 
 ## 📄 Licencia
 
-[GNU GPL v3](../LICENSE)
+[MIT](../LICENSE)
 
 ---
 

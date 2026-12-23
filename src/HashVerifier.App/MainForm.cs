@@ -60,6 +60,7 @@ public partial class MainForm : Form
         button_verify.Text = Strings.Verify;
         button_clear.Text = Strings.Clear;
         button_cancel.Text = Strings.Cancel;
+        licensesLabel.Text = Strings.Licenses;
         label_result.Text = string.Empty;
         SetStatus(Strings.StatusReady);
     }
@@ -273,6 +274,32 @@ public partial class MainForm : Form
         label_result.Text = string.Empty;
         progressBar.Value = 0;
         SetStatus(Strings.StatusReady);
+    }
+
+    /// <summary>Shows the license and the third-party notices, which the portable version has no other place for.</summary>
+    private void LicensesLabel_Click(object? sender, EventArgs e)
+    {
+        using var dialog = new Form
+        {
+            Text = Strings.Licenses,
+            Icon = Icon,
+            Font = Font,
+            ClientSize = LogicalToDeviceUnits(new Size(640, 480)),
+            StartPosition = FormStartPosition.CenterParent,
+            MinimizeBox = false,
+            ShowInTaskbar = false,
+        };
+        var text = new TextBox
+        {
+            Dock = DockStyle.Fill,
+            Multiline = true,
+            ReadOnly = true,
+            ScrollBars = ScrollBars.Vertical,
+            Text = LicenseTexts.ReadAll(),
+        };
+        text.Select(0, 0);
+        dialog.Controls.Add(text);
+        dialog.ShowDialog(this);
     }
 
     private void MainForm_FormClosing(object? sender, FormClosingEventArgs e) => _cts?.Cancel();

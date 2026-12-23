@@ -1,16 +1,25 @@
-; Inno Setup script. Compiled by scripts/build.ps1 -Publish, which passes:
-;   /DAppVersion=<version> /DRuntime=<win-x64|win-x86|win-arm64> /DSourceDir=<publish folder> /O<output folder>
+﻿; Inno Setup script. Compiled by scripts/build.ps1 -Publish, which passes:
+;   /DAppVersion=<X.Y.Z> /DRuntime=<win-x64|win-x86|win-arm64> /DSourceDir=<publish folder> /O<output folder>
+
+; Never change AppId: it is how Windows recognizes an upgrade of the same program.
+; It can only be overridden (/DAppId=...) to test upgrades without touching a real installation.
+#ifndef AppId
+  #define AppId "{{6E0B6C0E-5B0B-4B0F-9C39-6E4E2B1D7A52}"
+#endif
 
 [Setup]
-; Never change AppId: it is how Windows recognizes an upgrade of the same program.
-AppId={{6E0B6C0E-5B0B-4B0F-9C39-6E4E2B1D7A52}
+AppId={#AppId}
 AppName=HashVerifier
 AppVersion={#AppVersion}
-AppVerName=HashVerifier {#AppVersion}
-AppPublisher=Francisco
-AppPublisherURL=https://github.com/FranciscoFdez05/HashVerifier
+AppVerName=HashVerifier v{#AppVersion}
+AppPublisher=FranciscoFdez05
+AppPublisherURL=https://github.com/FranciscoFdez05
+AppSupportURL=https://github.com/FranciscoFdez05/HashVerifier/issues
+AppCopyright=© 2026 FranciscoFdez05
 AppUpdatesURL=https://github.com/FranciscoFdez05/HashVerifier/releases
 VersionInfoVersion={#AppVersion}
+VersionInfoProductTextVersion={#AppVersion}
+VersionInfoDescription=HashVerifier installer
 DefaultDirName={autopf}\HashVerifier
 DisableProgramGroupPage=yes
 ; Installs for the current user without administrator rights; the user can choose "all users".
@@ -27,7 +36,7 @@ ArchitecturesInstallIn64BitMode=arm64
 LicenseFile=..\LICENSE
 SetupIconFile=..\src\HashVerifier.App\Resources\app.ico
 UninstallDisplayIcon={app}\HashVerifier.exe
-OutputBaseFilename=HashVerifier-{#AppVersion}-{#Runtime}-setup
+OutputBaseFilename=HashVerifier-v{#AppVersion}-{#Runtime}-setup
 WizardStyle=modern
 ; The executables are already compressed.
 Compression=lzma2/fast

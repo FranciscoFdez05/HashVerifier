@@ -6,9 +6,9 @@
     Without -Publish, restores, builds and runs the unit tests.
     With -Publish, also produces self-contained single-file executables for the
     GUI and the CLI, and creates in ./artifacts, ready to attach to a GitHub release:
-      hashverifier-cli-<version>-<runtime>.exe       CLI
-      HashVerifier-<version>-<runtime>-portable.exe  GUI, runs without installation
-      HashVerifier-<version>-<runtime>-setup.exe     Installer (Inno Setup)
+      hashverifier-cli-v<version>-<runtime>.exe       CLI
+      HashVerifier-v<version>-<runtime>-portable.exe  GUI, runs without installation
+      HashVerifier-v<version>-<runtime>-setup.exe     Installer (Inno Setup)
       SHA256SUMS                                     Checksums of all of the above
 
 .EXAMPLE
@@ -84,12 +84,12 @@ if ($Publish) {
     Invoke-Step 'Publish GUI' { dotnet publish (Join-Path $root 'src/HashVerifier.App/HashVerifier.App.csproj') @publishArgs }
     Invoke-Step 'Publish CLI' { dotnet publish (Join-Path $root 'src/HashVerifier.Cli/HashVerifier.Cli.csproj') @publishArgs }
 
-    # Release assets carry the version and runtime in their name, e.g. HashVerifier-2.1.0-win-x64-portable.exe.
+    # Release assets carry the version and runtime in their name, e.g. HashVerifier-v2.1.0-win-x64-portable.exe.
     $version = (Select-Xml -Path (Join-Path $root 'Directory.Build.props') -XPath '//Version').Node.InnerText
     $artifacts = Join-Path $root 'artifacts'
     $assets = @(
-        @{ Source = 'HashVerifier.exe'; Name = "HashVerifier-$version-$Runtime-portable.exe" },
-        @{ Source = 'hashverifier-cli.exe'; Name = "hashverifier-cli-$version-$Runtime.exe" }
+        @{ Source = 'HashVerifier.exe'; Name = "HashVerifier-v$version-$Runtime-portable.exe" },
+        @{ Source = 'hashverifier-cli.exe'; Name = "hashverifier-cli-v$version-$Runtime.exe" }
     )
     foreach ($asset in $assets) {
         Copy-Item (Join-Path $output $asset.Source) (Join-Path $artifacts $asset.Name) -Force
@@ -102,7 +102,7 @@ if ($Publish) {
 
     # Publish checksums next to the release, in the same format HashVerifier understands.
     $sums = Join-Path $artifacts 'SHA256SUMS'
-    $files = @(Get-ChildItem $artifacts -File | Where-Object { $_.Name -like "*-$version-*" })
+    $files = @(Get-ChildItem $artifacts -File | Where-Object { $_.Name -like "*-v$version-*" })
     $lines = $files | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name }
     [IO.File]::WriteAllText($sums, ($lines -join "`n") + "`n") # UTF-8 without BOM, also in Windows PowerShell 5.1
 

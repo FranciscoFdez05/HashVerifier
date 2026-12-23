@@ -19,6 +19,7 @@ internal static class Program
           hashverifier-cli verify <file> <hash> [-a <algorithm>]  Compare a file with an expected hash
           hashverifier-cli check <checksum-file> [-a <algorithm>] Verify every entry of a *SUMS file
           hashverifier-cli algorithms                             List supported algorithms
+          hashverifier-cli licenses                               Show the license and third-party notices
 
         Options:
           -a, --algorithm   sha224, sha256 (default), sha384, sha512, sha512-224, sha512-256,
@@ -79,6 +80,7 @@ internal static class Program
             "verify" => VerifyAsync(positional, algorithm, ct),
             "check" => CheckAsync(positional, algorithm, ct),
             "algorithms" => Task.FromResult(ListAlgorithms()),
+            "licenses" => Task.FromResult(ShowLicenses()),
             _ => throw new UsageException($"unknown command '{args[0]}'."),
         };
     }
@@ -179,6 +181,12 @@ internal static class Program
 
         Console.Error.WriteLine($"{ok} OK, {failed} mismatched, {errors} errors");
         return errors > 0 ? ExitError : failed > 0 ? ExitMismatch : ExitOk;
+    }
+
+    private static int ShowLicenses()
+    {
+        Console.WriteLine(LicenseTexts.ReadAll());
+        return ExitOk;
     }
 
     private static int ListAlgorithms()

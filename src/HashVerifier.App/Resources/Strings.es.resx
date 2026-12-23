@@ -124,4 +124,7 @@
   <data name="LegacyAlgorithmHint" xml:space="preserve">
     <value>{0} no es resistente a colisiones; usa SHA-256 o superior cuando sea posible.</value>
   </data>
+  <data name="Licenses" xml:space="preserve">
+    <value>Licencias</value>
+  </data>
 </root>
