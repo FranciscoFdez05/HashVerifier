@@ -1,119 +1,185 @@
-[🇪🇸 Español](docs/README-ESP.md) | [🇬🇧 English](README.md)
+<p align="center">
+	<a href="README.md"><img src="https://img.shields.io/badge/Espa%C3%B1ol-238636?style=for-the-badge" alt="Español (idioma actual)" /></a>
+	<a href="README.en.md"><img src="https://img.shields.io/badge/English-30363D?style=for-the-badge" alt="Read in English" /></a>
+</p>
 
 <p align="center">
-  <img src="docs/images/logo.png" alt="HashVerifier" width="128">
+	<img src="docs/images/logo.svg" alt="Logo de HashVerifier" width="140" />
 </p>
 
 <h1 align="center">HashVerifier</h1>
 
 <p align="center">
-  <a href="https://github.com/FranciscoFdez05/HashVerifier/releases/latest"><img src="https://img.shields.io/github/v/release/FranciscoFdez05/HashVerifier?label=version" alt="Latest version"></a>
-  <a href="https://github.com/FranciscoFdez05/HashVerifier/actions/workflows/ci.yml"><img src="https://github.com/FranciscoFdez05/HashVerifier/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/.NET-10-512BD4" alt=".NET 10">
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 | 11">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT"></a>
+	<a href="https://github.com/FranciscoFdez05/HashVerifier/releases/latest"><img src="https://img.shields.io/badge/versi%C3%B3n-2.1.0-3DDC97" alt="Versión 2.1.0" /></a>
+	<a href="https://github.com/FranciscoFdez05/HashVerifier/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/FranciscoFdez05/HashVerifier/ci.yml?branch=master&label=CI&logo=github" alt="Estado del CI" /></a>
+	<a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue" alt="Licencia MIT" /></a>
 </p>
 
-HashVerifier calculates and verifies file checksums so you can confirm that a download or a copy has not been altered or corrupted. It ships as a Windows desktop app and as a command-line tool.
+<p align="center">
+	<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 y 11" />
+	<img src="https://img.shields.io/badge/arquitectura-x64%20%7C%20x86%20%7C%20ARM64-6E7681" alt="Arquitecturas x64, x86 y ARM64" />
+	<img src="https://img.shields.io/badge/.NET-10-512BD4" alt=".NET 10" />
+</p>
 
-![HashVerifier main window](docs/images/main-en.png)
+HashVerifier calcula y verifica checksums de archivos para confirmar que una descarga o una copia no se ha alterado ni está dañada. Es para quien quiera comprobar sus archivos desde una ventana de Windows o desde la línea de comandos, en scripts y CI.
 
-## ✨ Features
+<p align="center">
+	<img src="assets/preview.png" alt="Ventana principal de HashVerifier" width="840" />
+</p>
 
-- **Algorithms:** SHA-224/256/384/512, SHA-512/224, SHA-512/256, SHA3-224, SHA3-256/384/512 (when the OS supports them), BLAKE2s-256, BLAKE2b-256/512, BLAKE3, SM3, and Whirlpool, plus the legacy SHA-1, RIPEMD-160, MD5, and CRC32.
-- **Responsive with large files:** hashing runs in the background with a progress bar and a **Cancel** button.
-- **Accepts whatever the publisher gives you:** a bare hash, `sha256:…`, or a line copied from a `SHA256SUMS` file (GNU `hash  file` or BSD `SHA256 (file) = hash`).
-- **Detects the algorithm** from the length or prefix of the expected hash. Several algorithms share a length: a bare 64-character hash is taken as SHA-256 unless you select another one (for example BLAKE3) first.
-- **Drag and drop** files onto the window, or open a file with `HashVerifier.exe <file>`.
-- **English and Spanish** interface (follows the system language; can be changed from the window).
-- **Command-line tool** for scripts and CI, compatible with `sha256sum -c`.
+## ✨ Características ✨
 
-## 📥 Download
+- **20 algoritmos**, con SHA-256 por defecto:
 
-Get the latest build from [Releases](https://github.com/FranciscoFdez05/HashVerifier/releases). Everything is self-contained, so you do not need to install .NET.
+| Familia | Algoritmos |
+|---|---|
+| SHA-2 | SHA-224, SHA-256, SHA-384, SHA-512, SHA-512/224, SHA-512/256 |
+| SHA-3 | SHA3-224, SHA3-256, SHA3-384, SHA3-512 |
+| BLAKE | BLAKE2s-256, BLAKE2b-256, BLAKE2b-512, BLAKE3 |
+| Otros | SM3, Whirlpool |
+| Antiguos | SHA-1, RIPEMD-160, MD5, CRC32 |
 
-| Download | File | Description |
-| :--- | :--- | :--- |
-| **Installer** | `setup.exe` | Start menu shortcut, optional desktop icon, and uninstaller. No administrator rights needed. |
-| **Portable** | `portable.exe` | A single file that runs from anywhere, such as a USB drive, without installing. |
-| **Command line** | `hashverifier-cli` | The command-line tool on its own. |
+- **Archivos grandes sin bloqueos:** calcula en segundo plano, con barra de progreso y botón **Cancelar**.
+- **Varios formatos de hash:** un hash suelto, `sha256:…` o una línea de un archivo `SHA256SUMS`, tanto GNU (`hash  archivo`) como BSD (`SHA256 (archivo) = hash`).
+- **Detección del algoritmo** por el nombre o la longitud del hash esperado.
+- **Arrastrar y soltar** archivos sobre la ventana, o abrirlos con `HashVerifier.exe <archivo>`.
+- **Interfaz en español e inglés**, según el idioma del sistema y con selector en la ventana.
+- **Herramienta de línea de comandos** que lee y escribe el formato de `sha256sum`.
 
-Choose `win-x64` for most PCs (64-bit AMD or Intel), `win-x86` for 32-bit Windows, or `win-arm64` for ARM devices.
+## 🖥 Requisitos
 
-## 🖥️ Using the app
+**Para usarlo**
 
-**Calculate a hash**
-1. Choose a **Hash algorithm** (SHA-256 by default).
-2. Select a file with **Browse…** or drag it onto the window.
-3. Click **Calculate**. The hash is shown and copied to the clipboard.
+- Windows 10 u 11, de 64 bits (x64), de 32 bits (x86) o ARM64.
+- No hace falta instalar .NET: va incluido en los ejecutables.
+- SHA3-256, SHA3-384 y SHA3-512 dependen del sistema: Windows 11 compilación 25324 o posterior. En los demás, la ventana no los muestra.
 
-**Verify a file**
-1. Select the file to verify.
-2. Paste the expected hash (**Paste** button). If it belongs to a different algorithm, HashVerifier switches to it automatically.
-3. Click **Verify**. The result appears in green (match) or red (mismatch).
+**Para compilarlo**
 
-> CRC32, MD5 and SHA-1 are kept for compatibility with older published checksums, but they are not collision-resistant. Prefer SHA-256 or stronger.
+- Windows y el [SDK de .NET 10](https://dotnet.microsoft.com/download) (10.0.100 o una versión 10.0 posterior).
+- Opcional: Visual Studio 2026 (18.0) o posterior para abrir `HashVerifier.sln`.
 
-## ⌨️ Command line
+## 📦 Guía de instalación ⚙
 
-```text
-hashverifier-cli hash <file>... [-a <algorithm>]        Print the hash of each file
-hashverifier-cli verify <file> <hash> [-a <algorithm>]  Compare a file with an expected hash
-hashverifier-cli check <checksum-file> [-a <algorithm>] Verify every entry of a *SUMS file
-hashverifier-cli algorithms                             List supported algorithms
-hashverifier-cli licenses                               Show the license and third-party notices
-```
+Descarga los archivos desde la [última versión](https://github.com/FranciscoFdez05/HashVerifier/releases/latest). Elige `win-x64` para la mayoría de los PC (AMD o Intel de 64 bits), `win-x86` para Windows de 32 bits o `win-arm64` para equipos ARM.
 
-```powershell
-hashverifier-cli hash ubuntu.iso                       # SHA-256 by default
-hashverifier-cli verify ubuntu.iso sha256:3a98…        # algorithm inferred from the hash
-hashverifier-cli check SHA256SUMS                      # same as `sha256sum -c`
-```
+| Descarga | El archivo termina en | Qué es |
+|---|---|---|
+| Instalador | `-setup.exe` | Aplicación y línea de comandos, con acceso en el menú Inicio y desinstalador |
+| Portable | `-portable.exe` | La aplicación en un único archivo, que funciona desde cualquier carpeta o USB |
+| Línea de comandos | Empieza por `hashverifier-cli-` | Solo la herramienta de línea de comandos |
 
-Exit codes: `0` success, `1` hash mismatch, `2` error.
+### Instalador
 
-## 🏗️ Building from source
+1. Descarga `HashVerifier-v2.1.0-win-x64-setup.exe`.
+2. Ábrelo y sigue los pasos. No necesita permisos de administrador si instalas solo para ti.
+3. Si quieres, marca el icono de escritorio.
+4. Abre HashVerifier desde el menú Inicio.
 
-Requirements: [.NET 10 SDK](https://dotnet.microsoft.com/download) and Windows (for the desktop app).
+### Portable
+
+1. Descarga `HashVerifier-v2.1.0-win-x64-portable.exe`.
+2. Guárdalo donde quieras y ábrelo.
+
+### Línea de comandos
+
+1. Descarga `hashverifier-cli-v2.1.0-win-x64.exe`.
+2. Cámbiale el nombre a `hashverifier-cli.exe`.
+3. Ábrela desde su carpeta con `.\hashverifier-cli.exe`, o añade la carpeta al `PATH`. El instalador tampoco modifica el `PATH`.
+
+### Compilar desde el código
 
 ```powershell
 git clone https://github.com/FranciscoFdez05/HashVerifier.git
 cd HashVerifier
-
-./scripts/build.ps1                    # restore, build and run tests
-./scripts/build.ps1 -Publish           # also create the executables, portable version and installer in ./artifacts
+./scripts/build.ps1
 dotnet run --project src/HashVerifier.App
 ```
 
-You can also open `HashVerifier.sln` in Visual Studio 2022 (17.12+) or later.
+`build.ps1` restaura, compila y ejecuta las pruebas. Con `-Publish` también crea en `artifacts` los ejecutables y el instalador.
 
-## 📁 Project structure
+## 📋 Guía de uso 🕹
 
-```text
-HashVerifier/
-├── src/
-│   ├── HashVerifier.Core/    # Hashing and checksum parsing (cross-platform library)
-│   ├── HashVerifier.App/     # Windows Forms desktop app (English/Spanish resources)
-│   └── HashVerifier.Cli/     # Command-line tool
-├── tests/
-│   └── HashVerifier.Core.Tests/  # xUnit tests
-├── installer/               # Inno Setup script for the Windows installer
-├── scripts/build.ps1         # Build, test and publish
-├── .github/workflows/ci.yml  # CI and automatic releases on v* tags
-└── docs/                     # Spanish README and screenshots
+### Calcular un hash
+
+1. Elige el **Algoritmo de hash**.
+2. Selecciona un archivo con **Examinar…** o arrástralo a **Generar hash**.
+3. Pulsa **Calcular**. El hash aparece en la ventana y se copia al portapapeles.
+
+### Verificar un archivo
+
+1. Selecciona el archivo con **Examinar…** o arrástralo a **Verificar archivo**.
+2. Escribe el hash esperado o usa **Pegar**. Si es de otro algoritmo, HashVerifier cambia a él.
+3. Pulsa **Verificar**. El resultado sale en verde si coinciden y en rojo si no.
+
+### Ajustes
+
+| Ajuste | Por defecto | Opciones |
+|---|---|---|
+| **Algoritmo de hash** | SHA-256 | Los admitidos por el sistema |
+| **Idioma** | El del sistema; inglés si no es español | English, Español |
+
+Los ajustes no se guardan al cerrar la ventana.
+
+### Línea de comandos
+
+| Orden | Qué hace |
+|---|---|
+| `hash <archivo>...` | Muestra el hash de cada archivo |
+| `verify <archivo> <hash>` | Compara un archivo con un hash esperado |
+| `check <archivo-checksums>` | Verifica cada entrada de un archivo de checksums |
+| `algorithms` | Lista los algoritmos |
+| `licenses` | Muestra la licencia y los avisos de terceros |
+
+```powershell
+hashverifier-cli hash backup.zip
+hashverifier-cli hash backup.zip -a blake3
+hashverifier-cli verify backup.zip sha256:3b6395f4c57e214c81c4347a499ced9df5a45aef494dbd076a302a96dc9aa3ec
+hashverifier-cli check SHA256SUMS
 ```
 
-## 🤝 Contributing
+`-a` elige el algoritmo. Sin él, `hash` usa SHA-256, y `verify` y `check` lo deducen del hash. Los códigos de salida son `0` (correcto), `1` (no coincide) y `2` (error). Los mensajes están en inglés.
 
-1. Fork the repository.
-2. Create a branch (`git checkout -b feature/new-feature`).
-3. Make sure `./scripts/build.ps1` passes.
-4. Commit, push, and open a Pull Request.
+### Limitaciones
 
-## 📄 License
+- CRC32, MD5 y SHA-1 no son resistentes a colisiones: están para comprobar checksums antiguos. Usa SHA-256 o superior cuando puedas.
+- Varios algoritmos comparten longitud. Un hash suelto de 64 caracteres se toma como SHA-256 salvo que elijas antes otro, por ejemplo BLAKE3.
+- La ventana trabaja con un archivo cada vez. Si arrastras varios, usa el primero.
 
-[MIT](LICENSE)
+### Problemas frecuentes
+
+| Problema | Solución |
+|---|---|
+| Windows avisa al abrir el programa | Los ejecutables no llevan firma digital. Compara su hash con el archivo `SHA256SUMS` de la versión |
+| No coincide un hash que debería ser correcto | Comprueba el algoritmo; puede ser otro de la misma longitud |
+| «El hash esperado no es hexadecimal válido» | Copia el hash completo, sin texto añadido |
+| Faltan algoritmos SHA-3 en la lista | Tu versión de Windows no los admite |
+| Error al leer el archivo | Ciérralo en los programas que lo estén usando y revisa sus permisos |
+
+### Documentación
+
+- [Documentación completa](DOCUMENTACION.md)
+- [Historial de cambios](CHANGELOG.md)
+
+## 🤝 Contribuciones 🤝
+
+1. Haz un fork del repositorio.
+2. Crea una rama: `git checkout -b feature/nueva-funcionalidad`.
+3. Haz los cambios y comprueba que `./scripts/build.ps1` termina sin errores. Compila con los avisos como errores y ejecuta las pruebas.
+4. Haz commit, sube la rama y abre un pull request.
+
+Para informar de un fallo, abre una [incidencia](https://github.com/FranciscoFdez05/HashVerifier/issues).
+
+### Publicar una versión
+
+1. Actualiza `<Version>` en `Directory.Build.props`, la insignia de versión y los nombres de archivo de los dos README, y añade la sección `## vX.Y.Z` a `CHANGELOG.md`.
+2. Sube una etiqueta `vX.Y.Z`. El CI compila las tres arquitecturas y crea un borrador de release.
+3. Revisa el borrador y publícalo a mano.
+
+## 📜 Licencia
+
+HashVerifier se distribuye con [licencia MIT](LICENSE). Incluye BouncyCastle.Cryptography y componentes de .NET, cuyos avisos están en [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 ---
 
-**Developed with ❤️ by [Francisco](https://github.com/FranciscoFdez05)**
+<p align="center">Developed with ❤ by <a href="https://github.com/FranciscoFdez05">Francisco</a></p>
