@@ -11,7 +11,7 @@
 AppId={#AppId}
 AppName=HashVerifier
 AppVersion={#AppVersion}
-AppVerName=HashVerifier v{#AppVersion}
+AppVerName=HashVerifier {#AppVersion}
 AppPublisher=FranciscoFdez05
 AppPublisherURL=https://github.com/FranciscoFdez05
 AppSupportURL=https://github.com/FranciscoFdez05/HashVerifier/issues
@@ -36,7 +36,7 @@ ArchitecturesInstallIn64BitMode=arm64
 LicenseFile=..\LICENSE
 SetupIconFile=..\src\HashVerifier.App\Resources\app.ico
 UninstallDisplayIcon={app}\HashVerifier.exe
-OutputBaseFilename=HashVerifier-v{#AppVersion}-{#Runtime}-setup
+OutputBaseFilename=HashVerifier-{#AppVersion}-{#Runtime}-setup
 WizardStyle=modern
 ; The executables are already compressed.
 Compression=lzma2/fast
@@ -60,3 +60,11 @@ Name: "{autodesktop}\HashVerifier"; Filename: "{app}\HashVerifier.exe"; Tasks: d
 
 [Run]
 Filename: "{app}\HashVerifier.exe"; Description: "{cm:LaunchProgram,HashVerifier}"; Flags: nowait postinstall skipifsilent
+; The app updates itself by running this installer with /SILENT /RELAUNCH=1 (AppUpdater.cs).
+Filename: "{app}\HashVerifier.exe"; Flags: nowait runasoriginaluser; Check: RelaunchRequested
+
+[Code]
+function RelaunchRequested: Boolean;
+begin
+  Result := WizardSilent and (ExpandConstant('{param:RELAUNCH|0}') = '1');
+end;

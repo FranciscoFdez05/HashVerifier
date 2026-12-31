@@ -1,6 +1,6 @@
 # Documentación de HashVerifier
 
-Referencia técnica del proyecto, para la versión 2.1.0. Para instalarlo y empezar a usarlo, consulta el [README](README.md). [Read in English](DOCUMENTATION.en.md).
+Referencia técnica del proyecto, para la versión 2.2.0. Para instalarlo y empezar a usarlo, consulta el [README](README.md). [Read in English](DOCUMENTATION.en.md).
 
 - [Arquitectura](#arquitectura)
 - [Algoritmos](#algoritmos)
@@ -102,9 +102,10 @@ El hash debe ser hexadecimal, en mayúsculas o minúsculas. Si se pega un texto 
 - **Rutas:** se aceptan entre comillas, como las que copia el Explorador.
 - **Arrastrar y soltar:** cada grupo rellena su propio campo. Si se sueltan varios archivos, se usa el primero.
 - **Mientras calcula:** solo queda activo **Cancelar**. Cerrar la ventana también cancela.
-- **Limpiar** vacía los campos, el resultado y el progreso; no cambia el algoritmo ni el idioma.
+- **Limpiar** vacía los campos, el resultado y el progreso; no cambia el algoritmo, el idioma ni el tema.
 - **Licencias** muestra la licencia y los avisos de terceros, incluidos dentro del ejecutable.
-- **Ajustes:** no se guarda ninguno. Al abrir, el algoritmo es SHA-256 y el idioma, el del sistema o inglés.
+- **GitHub** abre el perfil del autor en el navegador.
+- **Ajustes:** no se guarda ninguno. Al abrir, el algoritmo es SHA-256, el idioma es el del sistema o inglés y el tema es el de Windows.
 
 ### Elección del algoritmo al verificar
 
@@ -112,6 +113,22 @@ El hash debe ser hexadecimal, en mayúsculas o minúsculas. Si se pega un texto 
 2. Si nombra otro algoritmo admitido y la longitud es correcta, se cambia a ese.
 3. En los demás casos se cambia al primero que tenga esa longitud.
 4. Si ninguno la tiene, se muestra un aviso y no se calcula.
+
+### Temas
+
+Los colores están en `src/HashVerifier.App/Theming/Palette.cs`, con una paleta clara, una oscura y otra para los temas de contraste de Windows. Los controles de esa carpeta se dibujan con la paleta activa, que `Theme.Apply` reparte por la ventana. Los avisos y el selector de archivos son de Windows y no siguen el tema elegido.
+
+### Actualizaciones
+
+Al abrir la ventana, o al pulsar **Buscar actualizaciones**, se descarga el `SHA256SUMS` de la última release publicada. Sus nombres de archivo indican la versión. No se usa la API de GitHub porque limita las consultas por dirección IP. Si la comprobación automática falla, no se muestra nada.
+
+Tras confirmar, se descarga el archivo de la misma arquitectura y se comprueba su SHA-256. Si no coincide, se borra. Después:
+
+- **Instalada** (hay un `unins000.exe` junto al programa): ejecuta el instalador con `/SILENT /RELAUNCH=1`, que actualiza también la línea de comandos y vuelve a abrir la aplicación.
+- **Portable:** renombra el ejecutable actual a `.old`, pone el nuevo en su lugar con el mismo nombre y lo abre. La versión nueva borra el `.old`.
+- **Compilación de desarrollo:** solo ofrece abrir la página de la release.
+
+El SHA-256 detecta descargas dañadas, pero no sustituye a una firma digital: se publica en la misma release que los archivos. La línea de comandos suelta no se actualiza sola. Una release sin `SHA256SUMS` o con otros nombres de archivo impide la actualización.
 
 ### Textos e idiomas
 
@@ -159,6 +176,8 @@ La biblioteca no se publica como paquete; se usa por referencia de proyecto.
 | `ChecksumEntry` | `TryParse` lee un hash en cualquiera de los formatos admitidos |
 | `HashText` | Conversión a hexadecimal, validación y comparación |
 | `LicenseTexts` | Licencia y avisos incluidos en la biblioteca |
+| `UpdateClient` | Busca la última release y descarga y verifica sus archivos |
+| `ReleaseInfo` | Versión y archivos de una release |
 
 ```csharp
 using HashVerifier.Core;
@@ -206,9 +225,9 @@ Con `-Publish`, los archivos quedan en `artifacts`:
 
 | Archivo | Contenido |
 |---|---|
-| `HashVerifier-vX.Y.Z-<runtime>-setup.exe` | Instalador |
-| `HashVerifier-vX.Y.Z-<runtime>-portable.exe` | Aplicación en un archivo |
-| `hashverifier-cli-vX.Y.Z-<runtime>.exe` | Línea de comandos |
+| `HashVerifier-X.Y.Z-<runtime>-setup.exe` | Instalador |
+| `HashVerifier-X.Y.Z-<runtime>-portable.exe` | Aplicación en un archivo |
+| `hashverifier-cli-X.Y.Z-<runtime>.exe` | Línea de comandos |
 | `SHA256SUMS` | Hashes de todos los archivos de esa versión |
 
 Los ejecutables incluyen .NET y no llevan firma digital. La primera vez, el script descarga Inno Setup 6.7.3 desde NuGet a `artifacts/.tools` y comprueba su SHA-256; no hay que instalarlo.
@@ -226,6 +245,7 @@ Las pruebas cubren la biblioteca:
 - Lectura de los formatos de checksum y rechazo de entradas no válidas.
 - Nombres y detección de algoritmos.
 - Presencia de la licencia y los avisos.
+- Comparación de versiones, elección del archivo y verificación de las descargas.
 
 La ventana y la línea de comandos no tienen pruebas automáticas.
 
@@ -248,7 +268,7 @@ La ventana y la línea de comandos no tienen pruebas automáticas.
 | Etiqueta `v*` | Además, publica las tres arquitecturas y crea un borrador de release |
 
 1. Cambia `<Version>` en `Directory.Build.props`.
-2. Añade a `CHANGELOG.md` una sección con el título exacto `## vX.Y.Z`. `release-notes.ps1` la usa como descripción y falla si no existe.
+2. Añade a `CHANGELOG.md` una sección con el título exacto `## X.Y.Z - AAAA-MM-DD`. `release-notes.ps1` la usa como descripción, junto con `.github/release-install.md`, y falla si no existe.
 3. Actualiza la insignia de versión y los nombres de archivo de los README.
 4. Sube el commit y después la etiqueta `vX.Y.Z`. Debe coincidir con `<Version>`: el CI exige nueve ejecutables con ese nombre y `SHA256SUMS`.
 5. Revisa el borrador en GitHub y publícalo.
@@ -256,7 +276,7 @@ La ventana y la línea de comandos no tienen pruebas automáticas.
 Para ver antes las notas de una versión:
 
 ```powershell
-./scripts/release-notes.ps1 -Version v2.1.0 -OutFile notes.md
+./scripts/release-notes.ps1 -Version 2.2.0 -OutFile notes.md
 ```
 
 ## Logo e iconos

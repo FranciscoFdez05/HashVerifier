@@ -1,6 +1,20 @@
 # Changelog
 
-## v2.1.0
+## 2.2.0 - 2026-12-31
+
+### Cambiado
+
+- Nuevo diseño de la ventana: tarjetas, campos y botones con esquinas redondeadas, y las acciones principales (**Calcular** y **Verificar**) destacadas en color. Los enlaces de la barra inferior ya no van subrayados y se resaltan al pasar el ratón.
+- Los desplegables se abren con esquinas redondeadas y marcan la opción elegida. En el de algoritmos, unas líneas separan las familias.
+- Los archivos de la descarga ya no llevan una «v» delante de la versión: `HashVerifier-2.2.0-win-x64-setup.exe` en lugar de `HashVerifier-v2.1.0-win-x64-setup.exe`. Si los descargas con un script, cambia el nombre. El título de la ventana también muestra la versión sin «v».
+
+### Añadido
+
+- Tema claro y oscuro. Al abrir se usa el de Windows, y el botón del sol o la luna, arriba a la derecha, lo cambia. Con un tema de contraste de Windows se respetan sus colores.
+- Actualizaciones desde la ventana: al abrirse, HashVerifier comprueba si hay una versión nueva en GitHub. Si la hay, el enlace **Buscar actualizaciones** de la barra inferior pasa a ser **Actualizar a X.Y.Z**: descarga el instalador o el portable, comprueba su SHA-256, lo aplica y vuelve a abrir el programa. Siempre pide confirmación antes de descargar.
+- Enlace **GitHub** en la barra inferior, que abre el perfil del autor.
+
+## 2.1.0 - 2026-12-23
 
 ### Cambiado
 

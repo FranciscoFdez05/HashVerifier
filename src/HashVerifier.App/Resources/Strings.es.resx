@@ -127,4 +127,49 @@
   <data name="Licenses" xml:space="preserve">
     <value>Licencias</value>
   </data>
+  <data name="SwitchToLightTheme" xml:space="preserve">
+    <value>Cambiar al tema claro</value>
+  </data>
+  <data name="SwitchToDarkTheme" xml:space="preserve">
+    <value>Cambiar al tema oscuro</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Buscar actualizaciones</value>
+  </data>
+  <data name="UpdateTo" xml:space="preserve">
+    <value>Actualizar a {0}</value>
+  </data>
+  <data name="UpdateHeading" xml:space="preserve">
+    <value>HashVerifier {0} está disponible</value>
+  </data>
+  <data name="UpdateText" xml:space="preserve">
+    <value>Tienes la versión {0}. Se descargará y verificará la actualización, y HashVerifier se reiniciará.</value>
+  </data>
+  <data name="UpdateManualText" xml:space="preserve">
+    <value>Tienes la versión {0}. Esta copia no se puede actualizar automáticamente; descarga la nueva versión desde GitHub.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="UpdateNotes" xml:space="preserve">
+    <value>Ver en GitHub</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Ahora no</value>
+  </data>
+  <data name="StatusCheckingUpdates" xml:space="preserve">
+    <value>Buscando actualizaciones…</value>
+  </data>
+  <data name="StatusUpToDate" xml:space="preserve">
+    <value>Tienes la última versión</value>
+  </data>
+  <data name="StatusDownloadingUpdate" xml:space="preserve">
+    <value>Descargando {0}…</value>
+  </data>
+  <data name="ErrorUpdateCheck" xml:space="preserve">
+    <value>No se han podido buscar actualizaciones: {0}</value>
+  </data>
+  <data name="ErrorUpdateHash" xml:space="preserve">
+    <value>El archivo descargado no coincide con su SHA-256 y se ha eliminado. No se ha cambiado nada.</value>
+  </data>
 </root>

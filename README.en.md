@@ -10,7 +10,7 @@
 <h1 align="center">HashVerifier</h1>
 
 <p align="center">
-	<a href="https://github.com/FranciscoFdez05/HashVerifier/releases/latest"><img src="https://img.shields.io/badge/version-2.1.0-3DDC97" alt="Version 2.1.0" /></a>
+	<a href="https://github.com/FranciscoFdez05/HashVerifier/releases/latest"><img src="https://img.shields.io/badge/version-2.2.0-3DDC97" alt="Version 2.2.0" /></a>
 	<a href="https://github.com/FranciscoFdez05/HashVerifier/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/FranciscoFdez05/HashVerifier/ci.yml?branch=master&label=CI&logo=github" alt="CI status" /></a>
 	<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></a>
 </p>
@@ -44,6 +44,8 @@ HashVerifier calculates and verifies file checksums, so you can confirm that a d
 - **Algorithm detection** from the name or length of the expected hash.
 - **Drag and drop** files onto the window, or open them with `HashVerifier.exe <file>`.
 - **English and Spanish interface**, following the system language, with a selector in the window.
+- **Light and dark themes**, following Windows, with a button to switch.
+- **Updates from the window:** it tells you when there is a new version on GitHub and installs it if you confirm.
 - **Command-line tool** that reads and writes the `sha256sum` format.
 
 ## 🖥 Requirements
@@ -71,19 +73,19 @@ Download the files from the [latest release](https://github.com/FranciscoFdez05/
 
 ### Installer
 
-1. Download `HashVerifier-v2.1.0-win-x64-setup.exe`.
+1. Download `HashVerifier-2.2.0-win-x64-setup.exe`.
 2. Open it and follow the steps. It does not need administrator rights if you install it just for yourself.
 3. Tick the desktop icon if you want one.
 4. Open HashVerifier from the Start menu.
 
 ### Portable
 
-1. Download `HashVerifier-v2.1.0-win-x64-portable.exe`.
+1. Download `HashVerifier-2.2.0-win-x64-portable.exe`.
 2. Save it wherever you like and open it.
 
 ### Command line
 
-1. Download `hashverifier-cli-v2.1.0-win-x64.exe`.
+1. Download `hashverifier-cli-2.2.0-win-x64.exe`.
 2. Rename it to `hashverifier-cli.exe`.
 3. Run it from its folder with `.\hashverifier-cli.exe`, or add the folder to your `PATH`. The installer does not change the `PATH` either.
 
@@ -118,6 +120,7 @@ dotnet run --project src/HashVerifier.App
 |---|---|---|
 | **Hash algorithm** | SHA-256 | Those supported by the system |
 | **Language** | The system language; English if it is not Spanish | English, Español |
+| **Theme** | The Windows theme | Light, dark |
 
 Settings are not saved when you close the window.
 
@@ -155,6 +158,7 @@ hashverifier-cli check SHA256SUMS
 | "The expected hash is not valid hexadecimal" | Copy the whole hash, with no extra text |
 | SHA-3 algorithms are missing from the list | Your version of Windows does not support them |
 | Error reading the file | Close it in any program that is using it and check its permissions |
+| The update fails | Check your connection and that you can write to the folder of the portable version, or download the new version by hand |
 
 ### Documentation
 
@@ -172,7 +176,7 @@ To report a bug, open an [issue](https://github.com/FranciscoFdez05/HashVerifier
 
 ### Publishing a release
 
-1. Update `<Version>` in `Directory.Build.props`, the version badge and the file names in both READMEs, and add the `## vX.Y.Z` section to `CHANGELOG.md`.
+1. Update `<Version>` in `Directory.Build.props`, the version badge and the file names in both READMEs, and add the `## X.Y.Z - YYYY-MM-DD` section to `CHANGELOG.md`.
 2. Push a `vX.Y.Z` tag. CI builds the three architectures and creates a draft release.
 3. Review the draft and publish it by hand.
 

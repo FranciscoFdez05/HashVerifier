@@ -127,4 +127,49 @@
   <data name="Licenses" xml:space="preserve">
     <value>Licenses</value>
   </data>
+  <data name="SwitchToLightTheme" xml:space="preserve">
+    <value>Switch to light theme</value>
+  </data>
+  <data name="SwitchToDarkTheme" xml:space="preserve">
+    <value>Switch to dark theme</value>
+  </data>
+  <data name="CheckUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="UpdateTo" xml:space="preserve">
+    <value>Update to {0}</value>
+  </data>
+  <data name="UpdateHeading" xml:space="preserve">
+    <value>HashVerifier {0} is available</value>
+  </data>
+  <data name="UpdateText" xml:space="preserve">
+    <value>You have version {0}. The update will be downloaded and verified, and HashVerifier will restart.</value>
+  </data>
+  <data name="UpdateManualText" xml:space="preserve">
+    <value>You have version {0}. This copy cannot be updated automatically; download the new version from GitHub.</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="UpdateNotes" xml:space="preserve">
+    <value>View on GitHub</value>
+  </data>
+  <data name="UpdateLater" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="StatusCheckingUpdates" xml:space="preserve">
+    <value>Checking for updates…</value>
+  </data>
+  <data name="StatusUpToDate" xml:space="preserve">
+    <value>You have the latest version</value>
+  </data>
+  <data name="StatusDownloadingUpdate" xml:space="preserve">
+    <value>Downloading {0}…</value>
+  </data>
+  <data name="ErrorUpdateCheck" xml:space="preserve">
+    <value>Could not check for updates: {0}</value>
+  </data>
+  <data name="ErrorUpdateHash" xml:space="preserve">
+    <value>The downloaded file does not match its SHA-256, so it was deleted. Nothing has been changed.</value>
+  </data>
 </root>
